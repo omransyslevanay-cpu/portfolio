@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ku" dir="rtl" class="reveal scroll-smooth dark">
+<html lang="ku" dir="rtl" class="reveal scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,50 +23,90 @@
 
     <!-- رێکخستنا Dark Mode د Tailwind v4 دا -->
     <style type="text/tailwindcss">
-  @custom-variant dark (&:where(.dark, .dark *));
+      @custom-variant dark (&:where(.dark, .dark *));
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px) scale(0.96);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
 
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
 
-  @keyframes profile-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
+      @keyframes profile-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
 
-  .profile-ring-spin {
-    animation: profile-spin 4s linear infinite;
-    transform-origin: center center;
-  }
+      .profile-ring-spin {
+        animation: profile-spin 4s linear infinite;
+        transform-origin: center center;
+      }
 
-  .profile-glow-spin {
-    animation: profile-spin 8s linear infinite;
-    transform-origin: center center;
-  }
+      .profile-glow-spin {
+        animation: profile-spin 8s linear infinite;
+        transform-origin: center center;
+      }
 
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
 
-    .profile-ring-spin,
-    .profile-glow-spin {
-      animation: none;
-    }
-  }
-</style>
+        .profile-ring-spin,
+        .profile-glow-spin {
+          animation: none;
+        }
+      }
+
+      /* دیزاینێ سکرولێ: Chrome, Edge, Safari */
+      ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #0ea5e9, #22d3ee, #6366f1);
+        border: 3px solid #f1f5f9;
+        border-radius: 999px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        border-width: 2px;
+      }
+
+      html.dark::-webkit-scrollbar-track {
+        background: #020617;
+      }
+
+      html.dark::-webkit-scrollbar-thumb {
+        border-color: #020617;
+      }
+
+      /* Firefox */
+      @supports not selector(::-webkit-scrollbar) {
+        html {
+          scrollbar-width: thin;
+          scrollbar-color: #0ea5e9 #f1f5f9;
+        }
+
+        html.dark {
+          scrollbar-color: #0ea5e9 #020617;
+        }
+      }
+    </style>
   </head>
   <body
     class="reveal bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden"
@@ -173,7 +213,7 @@
       </nav>
     </header>
 
-    <main>
+    <main class="overflow-x-clip">
       <!-- Hero Section -->
       <section
         id="hero"
@@ -238,7 +278,7 @@
 >
   <!-- ڕەنگێ زڤڕۆک ل پشت وێنەیی -->
   <div
-    class="absolute inset-[-50%] bg-[conic-gradient(from_0deg,transparent_20%,#0ea5e9,#22d3ee,#6366f1,transparent_80%)] profile-ring-spin pointer-events-none"
+    class="absolute inset-0 scale-150 bg-[conic-gradient(from_0deg,transparent_20%,#0ea5e9,#22d3ee,#6366f1,transparent_80%)] profile-ring-spin pointer-events-none"
   ></div>
 
   <!-- وێنەیێ عمران -->
@@ -834,7 +874,6 @@
     </div>
   </div>
 </footer>
-    </main>
 
     <script src="script.js"></script>
   </body>
