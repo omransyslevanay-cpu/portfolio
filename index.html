@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ku" dir="rtl" class="reveal scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عمران | دیزاینەر و پەرەپێدەرێ ویبێ</title>
+
+    <!-- سکریپتا ڕێگریکرنێ ژ سپێبوونا شاشێ دەمێ رێفرێشێ دا -->
+    <script>
+      if (
+        localStorage.getItem("theme") === "dark" ||
+        (!localStorage.getItem("theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- رێکخستنا Dark Mode د Tailwind v4 دا -->
+    <style type="text/tailwindcss">
+  @custom-variant dark (&:where(.dark, .dark *));
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @keyframes profile-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .profile-ring-spin {
+    animation: profile-spin 4s linear infinite;
+    transform-origin: center center;
+  }
+
+  .profile-glow-spin {
+    animation: profile-spin 8s linear infinite;
+    transform-origin: center center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .profile-ring-spin,
+    .profile-glow-spin {
+      animation: none;
+    }
+  }
+</style>
+  </head>
+  <body
+    class="reveal bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden"
+  >
+    <header
+      class="reveal sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur"
+    >
+      <div
+        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4"
+      >
+        <!-- لۆگۆ ل شینا ناڤی -->
+        <a
+          href="#"
+          class="reveal flex items-center shrink-0 dark:bg-transparent px-2 py-1 rounded-lg"
+        >
+          <img
+            src="Glossy OMRAN Developer Tech Logo 2.png"
+            alt="لۆگۆیێ عمران"
+            class="reveal h-10 sm:h-11 w-auto object-contain"
+          />
+        </a>
+
+        <!-- لینکێن دێسکتۆپ -->
+        <nav
+          aria-label="سەرەکی"
+          class="reveal hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+        >
+          <a
+            href="#hero"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >دەستپێک</a
+          >
+          <a
+            href="#skills"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >شارەزایی</a
+          >
+          <a
+            href="#projects"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >پڕۆژە</a
+          >
+          <a
+            href="#contact"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >پەیوەندی</a
+          >
+        </nav>
+
+        <!-- کۆنترۆڵێن لایێ چەپێ -->
+        <div class="reveal flex items-center gap-2 shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="گۆهۆڕینا ڕووکارێ"
+            class="reveal px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+          >
+            Theme
+          </button>
+
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="ڤەکرنا مینیویا مۆبایلێ"
+            class="reveal md:hidden px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- مینیویا مۆبایلێ -->
+      <nav
+        id="mobile-menu"
+        aria-label="مۆبایل"
+        class="reveal hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+      >
+        <div
+          class="reveal max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col gap-2 text-sm font-medium"
+        >
+          <a
+            href="#hero"
+            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            >دەستپێک</a
+          >
+          <a
+            href="#skills"
+            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            >شارەزایی</a
+          >
+          <a
+            href="#projects"
+            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            >پڕۆژە</a
+          >
+          <a
+            href="#contact"
+            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            >پەیوەندی</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="hero"
+        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 min-h-[calc(100vh-4rem)] flex items-center"
+      >
+        <div
+          class="reveal grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full"
+        >
+          <!-- ستوونا دەقی -->
+          <div class="reveal space-y-6 text-center lg:text-start">
+            <span
+              class="reveal inline-block px-3 py-1 text-xs font-semibold rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20"
+            >
+              دیزاینەر • پەرەپێدەرێ ویبێ • سیستەم ماناجەر
+            </span>
+
+            <h1
+              class="reveal text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"
+            >
+              سلاڤ، ئەز <span class="reveal text-sky-500">عمران</span>م
+            </h1>
+
+            <p
+              class="reveal text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mx-auto lg:mx-0"
+            >
+              کار دکەم ل سەر ئاڤاکرنا ویب سایتێن خێرا، ڕێکخستی و بەرپرسیار ب
+              ڕێکا HTML، CSS، JavaScript، PHP، Laravel، LiveWire، MySQL و
+              Tailwind CSS.
+            </p>
+
+            <div
+              class="reveal flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
+            >
+              <a
+                href="#projects"
+                class="reveal px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors"
+              >
+                بینینا پڕۆژان
+              </a>
+              <a
+                href="#contact"
+                class="reveal px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold text-sm transition-colors"
+              >
+                پەیوەندی بکە
+              </a>
+            </div>
+          </div>
+
+          <!-- ستوونا وێنەیی ل گەل ئەنیمەیشنا زڤڕینا ڕەنگان -->
+          <div class="reveal flex justify-center lg:justify-end">
+            <div
+              class="reveal relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-square"
+            >
+             <!-- شەوقدانا نەرم (Glow) ل پشت وێنەیی -->
+<div
+  class="absolute -inset-2 rounded-[16px] lg:rounded-[50%] bg-[conic-gradient(from_0deg,#0ea5e9,#22d3ee,#6366f1,#0ea5e9)] opacity-45 blur-2xl profile-glow-spin pointer-events-none"
+></div>
+
+<!-- چوارچۆڤەیێ ڕەنگێن دزڤڕن -->
+<div
+  class="relative w-full h-full p-1.5 rounded-[14px] lg:rounded-[50%] overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-xl"
+>
+  <!-- ڕەنگێ زڤڕۆک ل پشت وێنەیی -->
+  <div
+    class="absolute inset-[-50%] bg-[conic-gradient(from_0deg,transparent_20%,#0ea5e9,#22d3ee,#6366f1,transparent_80%)] profile-ring-spin pointer-events-none"
+  ></div>
+
+  <!-- وێنەیێ عمران -->
+  <div
+    class="relative z-10 w-full h-full rounded-[10px] lg:rounded-[50%] overflow-hidden bg-slate-900"
+  >
+    <img
+      src="1795810184697.jpg"
+      alt="وێنەیێ عمران"
+      class="w-full h-full object-cover"
+    />
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section
+        id="skills"
+        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+      >
+        <!-- سەردێڕێ بەشی -->
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
+            شارەزاییێن <span class="reveal text-sky-500">من</span>
+          </h2>
+          <p class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            تەکنۆلۆژی و ئامیرێن سەرەکی یێن ئەز د ئاڤاکرنا ویب سایتان دا
+            بکاردئینم.
+          </p>
+        </div>
+
+        <!-- گریدا کارتێن شارەزاییێ -->
+        <div
+          class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+        >
+          <!-- HTML -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">HTML</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400"
+              >
+                Structure
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              ئاڤاکرنا پێکهاتەیێن پاقژ، سێمانتیک و گونجایی بۆ هەمی ئامێران.
+            </p>
+          </div>
+
+          <!-- CSS -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">CSS</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400"
+              >
+                Styling
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              دیزاینکرنا ڕووکارێن مۆدێرن، Flexbox، Grid و ئەنیمەیشنێن نەرم.
+            </p>
+          </div>
+
+          <!-- JavaScript -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">JavaScript</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-600 dark:text-yellow-400"
+              >
+                Interactive
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              زێدەکرنا لۆجیک، کارلێککرن ل گەل بکارهێنەری و کۆنترۆڵکرنا DOM.
+            </p>
+          </div>
+
+          <!-- Tailwind CSS -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Tailwind CSS</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400"
+              >
+                UI Framework
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              چێکرنا دیزاینێن خێرا، Responsive و پشگیرییا تەمام بۆ Dark/Light
+              Mode.
+            </p>
+          </div>
+
+          <!-- PHP -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">PHP</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+              >
+                Backend
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              ئاڤاکرنا لۆجیکێ سێرڤەری، فۆڕمان و گرێدانا پڕۆژێن ویبێ ب داتابەیسی
+              ڤە.
+            </p>
+          </div>
+
+          <!-- MySQL -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">MySQL</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400"
+              >
+                Database
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              ڕێکخستنا خشتەیێن داتابەیسی، لێگەڕیان و پاراستنا زانیاریێن ویب
+              سایتان.
+            </p>
+          </div>
+          <!-- Laravel -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Laravel</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400"
+              >
+                Framework
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              ئاڤاکرنا سیستەم و ئەپلیکەیشنێن ویبێ ب شێوازێ MVC، ڕێکخستی و
+              پاراستی.
+            </p>
+          </div>
+
+          <!-- Livewire -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Livewire</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400"
+              >
+                Full-Stack UI
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              چێکرنا کۆمپۆنێنتێن کارلێکەر و خێرا د ناڤ پڕۆژەیێن Laravel دا.
+            </p>
+          </div>
+          <!-- Bootstrap -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Bootstrap</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400"
+              >
+                UI Framework
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              چێکرنا ڕووکارێن Responsive و کۆمپۆنێنتێن ئامادە ب خێرایی.
+            </p>
+          </div>
+
+          <!-- Photoshop -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Photoshop</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400"
+              >
+                Adobe Design
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              دەستکاری و ڕێکخستنا وێنەیان، پۆستەران و دیزاینێن سۆشیال میدیایێ.
+            </p>
+          </div>
+
+          <!-- Illustrator -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Illustrator</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400"
+              >
+                Vector Design
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              دیزاینکرنا لۆگۆ، ئایکۆن و گرافیکێن ڤێکتۆر ب کوالێتییا بلند.
+            </p>
+          </div>
+
+          <!-- Premiere Pro -->
+          <div
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="reveal flex items-center justify-between mb-3">
+              <h3 class="reveal text-lg font-bold">Premiere Pro</h3>
+              <span
+                class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400"
+              >
+                Video Editing
+              </span>
+            </div>
+            <p
+              class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              مۆنتاج و ڕێکخستنا ڤیدیۆیان تا حەدەکێ بۆ پڕۆژە و ناڤەرۆکێن دیجیتال.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Projects Grid -->
+      <section
+        id="projects"
+        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+      >
+        <!-- سەردێڕێ بەشی -->
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
+            پڕۆژەیێن <span class="reveal text-sky-500">من</span>
+          </h2>
+          <p class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            هنەک ژ وان ویب سایت و پڕۆژەیێن من چێکرین یان کار ل سەر کری.
+          </p>
+        </div>
+
+        <!-- گریدا پڕۆژان -->
+        <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- ١. پڕۆژەیێ شۆپینگێ -->
+          <article
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-5"
+          >
+            <div class="reveal space-y-3">
+              <div class="reveal flex items-center justify-between gap-2">
+                <h3 class="reveal text-xl font-bold">پڕۆژەیێ شۆپینگێ (E-Commerce)</h3>
+                <span
+                  class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0"
+                >
+                  Web Project
+                </span>
+              </div>
+              <p
+                class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+              >
+                ڕووکار و پێکهاتەیێ فرۆشگەهەکا ئۆنلاین ب نیشاندانا بەرهەمان،
+                سەبەتا کڕینێ و دیزاینەکا بەرپرسیار بۆ مۆبایل و دێسکتۆپێ.
+              </p>
+            </div>
+
+            <div
+              class="reveal flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800"
+            >
+              <div
+                class="reveal flex flex-wrap gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+              >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >HTML</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >JavaScript</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >PHP & MySQL</span
+                >
+              </div>
+              <a
+                href="#contact"
+                class="reveal text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+              >
+                هووربینی
+              </a>
+            </div>
+          </article>
+
+          <!-- ٢. ڤەگوهاستنا ترۆمبێلان -->
+          <article
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-5"
+          >
+            <div class="reveal space-y-3">
+              <div class="reveal flex items-center justify-between gap-2">
+                <h3 class="reveal text-xl font-bold">
+                  ویب سایتێ ڤەگوهاستنا ترۆمبێلان
+                </h3>
+                <span
+                  class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0"
+                >
+                  Logistics
+                </span>
+              </div>
+              <p
+                class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+              >
+                پلاتفۆرمەکا پێزانین و بەدواداچوونێ بۆ ڤەگوهاستنا ترۆمبێلان،
+                نیشاندانا دۆخێ باران و ڕێکخستنا داخوازیێن بکارهێنەران.
+              </p>
+            </div>
+
+            <div
+              class="reveal flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800"
+            >
+              <div
+                class="reveal flex flex-wrap gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+              >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >PHP</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >MySQL</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >JavaScript</span
+                >
+              </div>
+              <a
+                href="#contact"
+                class="reveal text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+              >
+                هووربینی
+              </a>
+            </div>
+          </article>
+
+          <!-- ٣. پێشانگەهـ و فروتنا گولان -->
+          <article
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-5"
+          >
+            <div class="reveal space-y-3">
+              <div class="reveal flex items-center justify-between gap-2">
+                <h3 class="reveal text-xl font-bold">پێشانگەهـ و فروتنا گولان</h3>
+                <span
+                  class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0"
+                >
+                  Showroom
+                </span>
+              </div>
+              <p
+                class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+              >
+                ویب سایتەکا تایبەت ب نیشاندانا جۆرێن گولان، باقەیێن دیارییان و
+                داواکرنا ئۆردەران ب ڕووکارەکێ نەرم و جوان.
+              </p>
+            </div>
+
+            <div
+              class="reveal flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800"
+            >
+              <div
+                class="reveal flex flex-wrap gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+              >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >HTML</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >CSS</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >JavaScript</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >Photoshop</span
+                >
+              </div>
+              <a
+                href="#contact"
+                class="reveal text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+              >
+                هووربینی
+              </a>
+            </div>
+          </article>
+
+          <!-- ٤. پۆرتفۆلیۆیا عمران -->
+          <article
+            class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/50 hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-5"
+          >
+            <div class="reveal space-y-3">
+              <div class="reveal flex items-center justify-between gap-2">
+                <h3 class="reveal text-xl font-bold">پۆرتفۆلیۆیا کەسی (عمران)</h3>
+                <span
+                  class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0"
+                >
+                  GitHub Pages
+                </span>
+              </div>
+              <p
+                class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+              >
+                پۆرتفۆلیۆیا من یا نووی ب Tailwind CSS v4، Dark/Light Mode،
+                لۆگۆیێ تایبەت و پشگیرییا تەمام بۆ شاشەیێن جودا.
+              </p>
+            </div>
+
+            <div
+              class="reveal flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800"
+            >
+              <div
+                class="reveal flex flex-wrap gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+              >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >Tailwind v4</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >HTML</span
+                >
+                <span
+                  class="reveal px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"
+                  >JavaScript</span
+                >
+              </div>
+              <a
+                href="#hero"
+                class="reveal text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+              >
+                سەرێ پەیجی
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Contact Section -->
+ <section
+  id="contact"
+  class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+>
+  <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-3">
+    <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
+      پەیوەندی <span class="reveal text-sky-500">بکە</span>
+    </h2>
+    <p class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400">
+      بۆ پڕۆژەیێن ویبێ، دیزاینێ یان هەر پرسیارەکێ، ڕاستەوخۆ ب ڕێکا ڤان لینکان پەیوەندیێ بکە.
+    </p>
+  </div>
+
+  <div class="reveal max-w-3xl mx-auto">
+    <div
+      class="reveal space-y-5 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
+    >
+      <div class="reveal space-y-1.5">
+        <h3 class="reveal text-lg font-bold">ڕێکێن پەیوەندیێ</h3>
+        <p class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          دشێی ب ڕێکا ئیمەیلی یان هەر ئێک ژ پلاتفۆرمێن خوارێ پەیوەندیێ ب من بکەی:
+        </p>
+      </div>
+
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium">
+        <a
+          href="mailto:omransyslevanay@gmail.com"
+          class="reveal sm:col-span-2 flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sky-600 dark:text-sky-400 hover:border-sky-500 transition-colors"
+        >
+          <span>Email</span>
+          <span dir="ltr">omransyslevanay@gmail.com</span>
+        </a>
+
+        <a
+          href="https://wa.me/9647507240851"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+        >
+          <span>WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="https://github.com/omransyslevanay-cpu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/omran-khaled-195b93413?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="https://www.instagram.com/omran.kurdish_"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+        >
+          <span>Instagram</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="reveal border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950">
+  <div class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+    <div class="reveal flex items-center gap-3">
+      <img
+        src="Glossy OMRAN Developer Tech Logo 2.png"
+        alt="لۆگۆیێ عمران"
+        class="reveal h-8 w-auto object-contain"
+      />
+      <span>© 2026 عمران — هەمی ماف پاراستینە.</span>
+    </div>
+
+    <div class="reveal flex items-center gap-5">
+      <a href="#hero" class="reveal hover:text-slate-950 dark:hover:text-white transition-colors">دەستپێک</a>
+      <a href="#skills" class="reveal hover:text-slate-950 dark:hover:text-white transition-colors">شارەزایی</a>
+      <a href="#projects" class="reveal hover:text-slate-950 dark:hover:text-white transition-colors">پڕۆژە</a>
+    </div>
+  </div>
+</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
