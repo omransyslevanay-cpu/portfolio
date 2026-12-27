@@ -15,6 +15,12 @@
       }
     </script>
 
+    <!-- ڕەنگێ پاشخانێ بەری کو Tailwind بار ببیت -->
+    <style>
+      html { background: #f8fafc; }
+      html.dark { background: #020617; color-scheme: dark; }
+    </style>
+
     <!-- Tailwind CSS v4 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
@@ -109,57 +115,57 @@
     class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden"
   >
     <header
-      class="reveal sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur"
+      class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur"
     >
       <div
-        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4"
+        class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4"
       >
         <!-- لۆگۆ ل شینا ناڤی -->
         <a
           href="#"
-          class="reveal flex items-center shrink-0 dark:bg-transparent px-2 py-1 rounded-lg"
+          class="flex items-center shrink-0 dark:bg-transparent px-2 py-1 rounded-lg"
         >
           <img
             src="Glossy OMRAN Developer Tech Logo 2.png"
             alt="لۆگۆیێ عمران"
-            class="reveal h-10 sm:h-11 w-auto object-contain"
+            class="h-10 sm:h-11 w-auto object-contain"
           />
         </a>
 
         <!-- لینکێن دێسکتۆپ -->
         <nav
           aria-label="سەرەکی"
-          class="reveal hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
         >
           <a
             href="#hero"
-            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            class="hover:text-slate-950 dark:hover:text-white transition-colors"
             >دەستپێک</a
           >
           <a
             href="#skills"
-            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            class="hover:text-slate-950 dark:hover:text-white transition-colors"
             >شارەزایی</a
           >
           <a
             href="#projects"
-            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            class="hover:text-slate-950 dark:hover:text-white transition-colors"
             >پڕۆژە</a
           >
           <a
             href="#contact"
-            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            class="hover:text-slate-950 dark:hover:text-white transition-colors"
             >پەیوەندی</a
           >
         </nav>
 
         <!-- کۆنترۆڵێن لایێ چەپێ -->
-        <div class="reveal flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
           <button
             id="theme-toggle"
             type="button"
             aria-label="گۆهۆڕینا ڕووکارێ"
-            class="reveal px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+            class="px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
           >
             Theme
           </button>
@@ -170,7 +176,7 @@
             aria-expanded="false"
             aria-controls="mobile-menu"
             aria-label="ڤەکرنا مینیویا مۆبایلێ"
-            class="reveal md:hidden px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+            class="md:hidden px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
           >
             Menu
           </button>
@@ -181,29 +187,29 @@
       <nav
         id="mobile-menu"
         aria-label="مۆبایل"
-        class="reveal hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+        class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
       >
         <div
-          class="reveal max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col gap-2 text-sm font-medium"
+          class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col gap-2 text-sm font-medium"
         >
           <a
             href="#hero"
-            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            class="mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
             >دەستپێک</a
           >
           <a
             href="#skills"
-            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            class="mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
             >شارەزایی</a
           >
           <a
             href="#projects"
-            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            class="mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
             >پڕۆژە</a
           >
           <a
             href="#contact"
-            class="reveal mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
+            class="mobile-link py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900"
             >پەیوەندی</a
           >
         </div>
@@ -214,27 +220,27 @@
       <!-- Hero Section -->
       <section
         id="hero"
-        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 min-h-[calc(100vh-4rem)] flex items-center"
+        class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 min-h-[calc(100vh-4rem)] flex items-center"
       >
         <div
-          class="reveal grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full"
+          class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full"
         >
           <!-- ستوونا دەقی -->
-          <div class="reveal space-y-6 text-center lg:text-start">
+          <div class="space-y-6 text-center lg:text-start">
             <span
-              class="reveal inline-block px-3 py-1 text-xs font-semibold rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20"
+              class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20"
             >
               دیزاینەر • پەرەپێدەرێ ویبێ • سیستەم ماناجەر
             </span>
 
             <h1
-              class="reveal text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"
+              class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"
             >
-              سلاڤ، ئەز <span class="reveal text-sky-500">عمران</span>م
+              سلاڤ، ئەز <span class="text-sky-500">عمران</span>م
             </h1>
 
             <p
-              class="reveal text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mx-auto lg:mx-0"
+              class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mx-auto lg:mx-0"
             >
               کار دکەم ل سەر ئاڤاکرنا ویب سایتێن خێرا، ڕێکخستی و بەرپرسیار ب
               ڕێکا HTML، CSS، JavaScript، PHP، Laravel، LiveWire، MySQL و
@@ -242,17 +248,17 @@
             </p>
 
             <div
-              class="reveal flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
+              class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
             >
               <a
                 href="#projects"
-                class="reveal px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors"
+                class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors"
               >
                 بینینا پڕۆژان
               </a>
               <a
                 href="#contact"
-                class="reveal px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold text-sm transition-colors"
+                class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold text-sm transition-colors"
               >
                 پەیوەندی بکە
               </a>
@@ -260,9 +266,9 @@
           </div>
 
           <!-- ستوونا وێنەیی ل گەل ئەنیمەیشنا زڤڕینا ڕەنگان -->
-          <div class="reveal flex justify-center lg:justify-end">
+          <div class="flex justify-center lg:justify-end">
             <div
-              class="reveal relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-square"
+              class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-square"
             >
              <!-- شەوقدانا نەرم (Glow) ل پشت وێنەیی -->
 <div
