@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ku" dir="rtl" class="reveal scroll-smooth">
+<html lang="ku" dir="rtl" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,14 +7,11 @@
 
     <!-- سکریپتا ڕێگریکرنێ ژ سپێبوونا شاشێ دەمێ رێفرێشێ دا -->
     <script>
-      if (
-        localStorage.getItem("theme") === "dark" ||
-        (!localStorage.getItem("theme") &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches)
-      ) {
-        document.documentElement.classList.add("dark");
-      } else {
+      // دەستپێک هەردەم دارک ە، ئەگەر بکارهێنەری لایت هەلنەبژارتبیت
+      if (localStorage.getItem("theme") === "light") {
         document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
       }
     </script>
 
@@ -109,7 +106,7 @@
     </style>
   </head>
   <body
-    class="reveal bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden"
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden"
   >
     <header
       class="reveal sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur"
