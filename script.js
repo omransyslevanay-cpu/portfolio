@@ -71,3 +71,10 @@ if ("IntersectionObserver" in window && revealElements.length > 0) {
 } else {
   revealElements.forEach((el) => el.classList.add("is-visible"));
 }
+function syncThemeLabel() {
+  if (!themeToggleBtn) return;
+  const isDark = htmlElement.classList.contains("dark");
+  const label = isDark ? "Light Mode" : "Dark Mode";
+  themeToggleBtn.setAttribute("aria-label", label);
+  themeToggleBtn.setAttribute("title", label);
+}
