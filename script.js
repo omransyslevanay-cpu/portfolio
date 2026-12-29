@@ -14,11 +14,13 @@ const mobileMenu = document.getElementById("mobile-menu");
 const mobileLinks = document.querySelectorAll(".mobile-link");
 const htmlElement = document.documentElement;
 
-// Dark / Light Mode Toggle
+// Dark / Light Mode Toggle (icon-based via CSS dark:block / dark:hidden)
 function syncThemeLabel() {
   if (!themeToggleBtn) return;
   const isDark = htmlElement.classList.contains("dark");
-  themeToggleBtn.textContent = isDark ? "Light" : "Dark";
+  const label = isDark ? "Light Mode" : "Dark Mode";
+  themeToggleBtn.setAttribute("aria-label", label);
+  themeToggleBtn.setAttribute("title", label);
 }
 
 syncThemeLabel();
@@ -70,11 +72,4 @@ if ("IntersectionObserver" in window && revealElements.length > 0) {
   revealElements.forEach((el) => observer.observe(el));
 } else {
   revealElements.forEach((el) => el.classList.add("is-visible"));
-}
-function syncThemeLabel() {
-  if (!themeToggleBtn) return;
-  const isDark = htmlElement.classList.contains("dark");
-  const label = isDark ? "Light Mode" : "Dark Mode";
-  themeToggleBtn.setAttribute("aria-label", label);
-  themeToggleBtn.setAttribute("title", label);
 }
