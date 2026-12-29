@@ -4,14 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>عمران | دیزاینەر و پەرەپێدەرێ ویبێ</title>
-
     <!-- وێنە و زانیاری دەمێ لینک دهێتە فرێکرن -->
-    <meta name="description" content="کار دکەم ل سەر ئاڤاکرنا ویب سایتێن خێرا، ڕێکخستی و بەرپرسیار." />
+    <meta
+      name="description"
+      content="کار دکەم ل سەر ئاڤاکرنا ویب سایتێن خێرا، ڕێکخستی و بەرپرسیار."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://omransyslevanay-cpu.github.io/portfolio/" />
+    <meta
+      property="og:url"
+      content="https://omransyslevanay-cpu.github.io/portfolio/"
+    />
     <meta property="og:title" content="عمران | دیزاینەر و پەرەپێدەرێ ویبێ" />
-    <meta property="og:description" content="کار دکەم ل سەر ئاڤاکرنا ویب سایتێن خێرا، ڕێکخستی و بەرپرسیار." />
-    <meta property="og:image" content="https://omransyslevanay-cpu.github.io/portfolio/preview.jpg" />
+    <meta
+      property="og:description"
+      content="کار دکەم ل سەر ئاڤاکرنا ویب سایتێن خێرا، ڕێکخستی و بەرپرسیار."
+    />
+    <meta
+      property="og:image"
+      content="https://omransyslevanay-cpu.github.io/portfolio/preview.jpg"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +39,13 @@
 
     <!-- ڕەنگێ پاشخانێ بەری کو Tailwind بار ببیت -->
     <style>
-      html { background: #f8fafc; }
-      html.dark { background: #020617; color-scheme: dark; }
+      html {
+        background: #f8fafc;
+      }
+      html.dark {
+        background: #020617;
+        color-scheme: dark;
+      }
     </style>
 
     <!-- Tailwind CSS v4 CDN -->
@@ -42,7 +58,8 @@
       .reveal {
         opacity: 0;
         transform: translateY(24px) scale(0.96);
-        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
           transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         will-change: opacity, transform;
       }
@@ -172,14 +189,52 @@
 
         <!-- کۆنترۆڵێن لایێ چەپێ -->
         <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label="گۆهۆڕینا ڕووکارێ"
-            class="px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
-          >
-            Theme
-          </button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="گۆهۆڕینا ڕووکارێ"
+              class="inline-flex items-center justify-center p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors shrink-0"
+            >
+              <!-- ئایکۆنا ڕۆژێ (دەمێ Dark چالاک بیت دیار دبیت) -->
+              <svg
+                id="icon-sun"
+                class="w-5 h-5 hidden dark:block"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+
+              <!-- ئایکۆنا هەیڤێ (دەمێ Light چالاک بیت دیار دبیت) -->
+              <svg
+                id="icon-moon"
+                class="w-5 h-5 block dark:hidden"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+          </div>
 
           <button
             id="menu-toggle"
@@ -187,9 +242,22 @@
             aria-expanded="false"
             aria-controls="mobile-menu"
             aria-label="ڤەکرنا مینیویا مۆبایلێ"
-            class="md:hidden px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors shrink-0"
           >
-            Menu
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
           </button>
         </div>
       </div>
@@ -234,13 +302,20 @@
           href="#contact"
           class="block p-[2px] rounded-2xl bg-linear-to-r from-sky-500 via-cyan-400 to-indigo-500 shadow-lg shadow-sky-500/20"
         >
-          <div class="rounded-[14px] bg-white dark:bg-slate-900 px-4 py-4 text-center space-y-1">
-            <span class="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400">
-              <span class="w-2 h-2 rounded-full bg-sky-500 motion-safe:animate-pulse"></span>
+          <div
+            class="rounded-[14px] bg-white dark:bg-slate-900 px-4 py-4 text-center space-y-1"
+          >
+            <span
+              class="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-sky-500 motion-safe:animate-pulse"
+              ></span>
               ڤان نێزیکان
             </span>
             <p class="text-base sm:text-xl font-extrabold leading-relaxed">
-              چاڤەڕێ بە، باشترین کورسێ درستکرنا ویبسایت و سیستەمان ب زمانێ کوردی بادینی
+              چاڤەڕێ بە، باشترین کورسێ درستکرنا ویبسایت و سیستەمان ب زمانێ کوردی
+              بادینی
             </p>
           </div>
         </a>
@@ -299,31 +374,31 @@
             <div
               class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-square"
             >
-             <!-- شەوقدانا نەرم (Glow) ل پشت وێنەیی -->
-<div
-  class="absolute -inset-2 rounded-[16px] lg:rounded-[50%] bg-[conic-gradient(from_0deg,#0ea5e9,#22d3ee,#6366f1,#0ea5e9)] opacity-45 blur-2xl profile-glow-spin pointer-events-none"
-></div>
+              <!-- شەوقدانا نەرم (Glow) ل پشت وێنەیی -->
+              <div
+                class="absolute -inset-2 rounded-[16px] lg:rounded-[50%] bg-[conic-gradient(from_0deg,#0ea5e9,#22d3ee,#6366f1,#0ea5e9)] opacity-45 blur-2xl profile-glow-spin pointer-events-none"
+              ></div>
 
-<!-- چوارچۆڤەیێ ڕەنگێن دزڤڕن -->
-<div
-  class="relative w-full h-full p-1.5 rounded-[14px] lg:rounded-[50%] overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-xl"
->
-  <!-- ڕەنگێ زڤڕۆک ل پشت وێنەیی -->
-  <div
-    class="absolute inset-0 scale-150 bg-[conic-gradient(from_0deg,transparent_20%,#0ea5e9,#22d3ee,#6366f1,transparent_80%)] profile-ring-spin pointer-events-none"
-  ></div>
+              <!-- چوارچۆڤەیێ ڕەنگێن دزڤڕن -->
+              <div
+                class="relative w-full h-full p-1.5 rounded-[14px] lg:rounded-[50%] overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-xl"
+              >
+                <!-- ڕەنگێ زڤڕۆک ل پشت وێنەیی -->
+                <div
+                  class="absolute inset-0 scale-150 bg-[conic-gradient(from_0deg,transparent_20%,#0ea5e9,#22d3ee,#6366f1,transparent_80%)] profile-ring-spin pointer-events-none"
+                ></div>
 
-  <!-- وێنەیێ عمران -->
-  <div
-    class="relative z-10 w-full h-full rounded-[10px] lg:rounded-[50%] overflow-hidden bg-slate-900"
-  >
-    <img
-      src="1795810184697.jpg"
-      alt="وێنەیێ عمران"
-      class="w-full h-full object-cover"
-    />
-  </div>
-</div>
+                <!-- وێنەیێ عمران -->
+                <div
+                  class="relative z-10 w-full h-full rounded-[10px] lg:rounded-[50%] overflow-hidden bg-slate-900"
+                >
+                  <img
+                    src="1795810184697.jpg"
+                    alt="وێنەیێ عمران"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -339,7 +414,9 @@
           <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
             شارەزاییێن <span class="reveal text-sky-500">من</span>
           </h2>
-          <p class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p
+            class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400"
+          >
             تەکنۆلۆژی و ئامیرێن سەرەکی یێن ئەز د ئاڤاکرنا ویب سایتان دا
             بکاردئینم.
           </p>
@@ -590,7 +667,9 @@
           <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
             پڕۆژەیێن <span class="reveal text-sky-500">من</span>
           </h2>
-          <p class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p
+            class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400"
+          >
             هنەک ژ وان ویب سایت و پڕۆژەیێن من چێکرین یان کار ل سەر کری.
           </p>
         </div>
@@ -603,7 +682,9 @@
           >
             <div class="reveal space-y-3">
               <div class="reveal flex items-center justify-between gap-2">
-                <h3 class="reveal text-xl font-bold">پڕۆژەیێ شۆپینگێ (E-Commerce)</h3>
+                <h3 class="reveal text-xl font-bold">
+                  پڕۆژەیێ شۆپینگێ (E-Commerce)
+                </h3>
                 <span
                   class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0"
                 >
@@ -711,7 +792,9 @@
           >
             <div class="reveal space-y-3">
               <div class="reveal flex items-center justify-between gap-2">
-                <h3 class="reveal text-xl font-bold">پێشانگەهـ و فروتنا گولان</h3>
+                <h3 class="reveal text-xl font-bold">
+                  پێشانگەهـ و فروتنا گولان
+                </h3>
                 <span
                   class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0"
                 >
@@ -764,7 +847,9 @@
           >
             <div class="reveal space-y-3">
               <div class="reveal flex items-center justify-between gap-2">
-                <h3 class="reveal text-xl font-bold">پۆرتفۆلیۆیا کەسی (عمران)</h3>
+                <h3 class="reveal text-xl font-bold">
+                  پۆرتفۆلیۆیا کەسی (عمران)
+                </h3>
                 <span
                   class="reveal text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0"
                 >
@@ -809,103 +894,127 @@
         </div>
       </section>
       <!-- Contact Section -->
- <section
-  id="contact"
-  class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
->
-  <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-3">
-    <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
-      پەیوەندی <span class="reveal text-sky-500">بکە</span>
-    </h2>
-    <p class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400">
-      بۆ پڕۆژەیێن ویبێ، دیزاینێ یان هەر پرسیارەکێ، ڕاستەوخۆ ب ڕێکا ڤان لینکان پەیوەندیێ بکە.
-    </p>
-  </div>
+      <section
+        id="contact"
+        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+      >
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <h2 class="reveal text-2xl sm:text-4xl font-extrabold tracking-tight">
+            پەیوەندی <span class="reveal text-sky-500">بکە</span>
+          </h2>
+          <p
+            class="reveal text-sm sm:text-base text-slate-600 dark:text-slate-400"
+          >
+            بۆ پڕۆژەیێن ویبێ، دیزاینێ یان هەر پرسیارەکێ، ڕاستەوخۆ ب ڕێکا ڤان
+            لینکان پەیوەندیێ بکە.
+          </p>
+        </div>
 
-  <div class="reveal max-w-3xl mx-auto">
-    <div
-      class="reveal space-y-5 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
+        <div class="reveal max-w-3xl mx-auto">
+          <div
+            class="reveal space-y-5 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
+          >
+            <div class="reveal space-y-1.5">
+              <h3 class="reveal text-lg font-bold">ڕێکێن پەیوەندیێ</h3>
+              <p
+                class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+              >
+                دشێی ب ڕێکا ئیمەیلی یان هەر ئێک ژ پلاتفۆرمێن خوارێ پەیوەندیێ ب
+                من بکەی:
+              </p>
+            </div>
+
+            <div
+              class="reveal grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium"
+            >
+              <a
+                href="mailto:omransyslevanay@gmail.com"
+                class="reveal sm:col-span-2 flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sky-600 dark:text-sky-400 hover:border-sky-500 transition-colors"
+              >
+                <span>Email</span>
+                <span dir="ltr">omransyslevanay@gmail.com</span>
+              </a>
+
+              <a
+                href="https://wa.me/9647507240851"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+              >
+                <span>WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://github.com/omransyslevanay-cpu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+              >
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/omran-khaled-195b93413?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/omran.kurdish_"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
+              >
+                <span>Instagram</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="reveal border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950"
     >
-      <div class="reveal space-y-1.5">
-        <h3 class="reveal text-lg font-bold">ڕێکێن پەیوەندیێ</h3>
-        <p class="reveal text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          دشێی ب ڕێکا ئیمەیلی یان هەر ئێک ژ پلاتفۆرمێن خوارێ پەیوەندیێ ب من بکەی:
-        </p>
+      <div
+        class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400"
+      >
+        <div class="reveal flex items-center gap-3">
+          <img
+            src="Glossy OMRAN Developer Tech Logo 2.png"
+            alt="لۆگۆیێ عمران"
+            class="reveal h-8 w-auto object-contain"
+          />
+          <span>© 2026 عمران — هەمی ماف پاراستینە.</span>
+        </div>
+
+        <div class="reveal flex items-center gap-5">
+          <a
+            href="#hero"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >دەستپێک</a
+          >
+          <a
+            href="#skills"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >شارەزایی</a
+          >
+          <a
+            href="#projects"
+            class="reveal hover:text-slate-950 dark:hover:text-white transition-colors"
+            >پڕۆژە</a
+          >
+        </div>
       </div>
-
-      <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium">
-        <a
-          href="mailto:omransyslevanay@gmail.com"
-          class="reveal sm:col-span-2 flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sky-600 dark:text-sky-400 hover:border-sky-500 transition-colors"
-        >
-          <span>Email</span>
-          <span dir="ltr">omransyslevanay@gmail.com</span>
-        </a>
-
-        <a
-          href="https://wa.me/9647507240851"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
-        >
-          <span>WhatsApp</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href="https://github.com/omransyslevanay-cpu"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
-        >
-          <span>GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/omran-khaled-195b93413?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
-        >
-          <span>LinkedIn</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href="https://www.instagram.com/omran.kurdish_"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="reveal flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-500 transition-colors"
-        >
-          <span>Instagram</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-
-<!-- Footer -->
-<footer class="reveal border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950">
-  <div class="reveal max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
-    <div class="reveal flex items-center gap-3">
-      <img
-        src="Glossy OMRAN Developer Tech Logo 2.png"
-        alt="لۆگۆیێ عمران"
-        class="reveal h-8 w-auto object-contain"
-      />
-      <span>© 2026 عمران — هەمی ماف پاراستینە.</span>
-    </div>
-
-    <div class="reveal flex items-center gap-5">
-      <a href="#hero" class="reveal hover:text-slate-950 dark:hover:text-white transition-colors">دەستپێک</a>
-      <a href="#skills" class="reveal hover:text-slate-950 dark:hover:text-white transition-colors">شارەزایی</a>
-      <a href="#projects" class="reveal hover:text-slate-950 dark:hover:text-white transition-colors">پڕۆژە</a>
-    </div>
-  </div>
-</footer>
+    </footer>
 
     <script src="script.js"></script>
   </body>
